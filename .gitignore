@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/rag_index/
+data/cnipa_raw/
+output/
+.env
+*.pkl
+*.npz
+*.npy

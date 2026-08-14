@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patent-db"
+version = "0.1.0"
+description = "中国专利数据库：官方数据管道 + SQLite 存储 + 向量检索"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Indie Developer" }]
+keywords = ["patent", "cnipa", "sqlite", "rag", "data-pipeline"]
+
+dependencies = [
+    "requests>=2.28",
+    "beautifulsoup4>=4.11",
+    "lxml>=4.9",
+    "scikit-learn>=1.2",
+    "jieba>=0.42",
+    "networkx>=3.0",
+]
+
+[project.optional-dependencies]
+server = ["fastapi>=0.100", "uvicorn>=0.23"]
+dev = ["pytest>=7.0", "pytest-cov>=4.0"]
+
+[project.scripts]
+patent-db = "patent_db.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["patent_db*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
